@@ -1,68 +1,93 @@
-# ⏰ Digital Clock
+# ⏱️ Stopwatch Program
 
-A sleek and modern Digital Clock built with HTML, CSS, and JavaScript. Displays the current time in 12-hour format with AM/PM indicator, updating in real-time!
+A fully functional Stopwatch application built with HTML, CSS, and JavaScript. Track time with precision, record lap times, and manage your timing needs with ease!
 
 ## ✨ Features
 
-- 🕐 **12-Hour Format** - Easy-to-read time display with AM/PM
-- ⚡ **Real-Time Updates** - Clock updates every second
-- 🎨 **Clean Design** - Modern and minimalist interface
-- 📱 **Responsive Layout** - Works perfectly on all screen sizes
-- 🌟 **Always Accurate** - Syncs with system time
+- ▶️ **Start/Stop Button** - Control timing with a single button
+- 🔄 **Reset Function** - Clear the timer and start fresh
+- 🏁 **Lap Times** - Record and display multiple lap times
+- ⚡ **Precise Timing** - Accurate time tracking
+- 🎨 **Clean Interface** - Easy-to-read display
+- 📱 **Responsive Design** - Works on all devices
 
 ## 🛠️ Built With
 
 - **HTML5** - Structure and layout
 - **CSS3** - Styling and visual design
-- **JavaScript** - Time logic and real-time updates
+- **JavaScript** - Timer logic and functionality
 
 ## 📂 Project Structure
 
 ```
-digital-clock/
+stopwatch/
 │
 ├── index.html          # Main HTML file
 ├── style.css           # Styling
-├── script.js           # Clock logic
+├── script.js           # Stopwatch logic
 └── README.md           # Project documentation
 ```
 
 ## 💻 How It Works
 
-### Clock Logic
+### Stopwatch Logic
 ```javascript
-function updateClock() {
-    const now = new Date();
-    let hours = now.getHours();
-    let minutes = now.getMinutes();
-    let seconds = now.getSeconds();
-    let ampm = hours >= 12 ? 'PM' : 'AM';
-    
-    // Convert to 12-hour format
-    hours = hours % 12;
-    hours = hours ? hours : 12; // 0 should be 12
-    
-    // Add leading zeros
-    hours = hours < 10 ? '0' + hours : hours;
-    minutes = minutes < 10 ? '0' + minutes : minutes;
-    seconds = seconds < 10 ? '0' + seconds : seconds;
-    
-    const timeString = `${hours}:${minutes}:${seconds} ${ampm}`;
-    document.getElementById('clock').textContent = timeString;
+let startTime = 0;
+let elapsedTime = 0;
+let timerInterval;
+let isRunning = false;
+
+function startStop() {
+    if (!isRunning) {
+        startTime = Date.now() - elapsedTime;
+        timerInterval = setInterval(updateTime, 10);
+        isRunning = true;
+    } else {
+        clearInterval(timerInterval);
+        isRunning = false;
+    }
 }
 
-// Update every second
-setInterval(updateClock, 1000);
-updateClock(); // Initial call
+function updateTime() {
+    elapsedTime = Date.now() - startTime;
+    
+    let hours = Math.floor(elapsedTime / (1000 * 60 * 60));
+    let minutes = Math.floor((elapsedTime / (1000 * 60)) % 60);
+    let seconds = Math.floor((elapsedTime / 1000) % 60);
+    let milliseconds = Math.floor((elapsedTime % 1000) / 10);
+    
+    display.textContent = 
+        `${pad(hours)}:${pad(minutes)}:${pad(seconds)}:${pad(milliseconds)}`;
+}
+
+function reset() {
+    clearInterval(timerInterval);
+    elapsedTime = 0;
+    isRunning = false;
+    display.textContent = "00:00:00:00";
+    laps = [];
+}
+
+function recordLap() {
+    if (isRunning) {
+        const lapTime = display.textContent;
+        laps.push(lapTime);
+        displayLaps();
+    }
+}
+
+function pad(number) {
+    return number < 10 ? '0' + number : number;
+}
 ```
 
-### Key JavaScript Concepts
+### Key Concepts
 
-- **`new Date()`** - Gets current date and time
-- **`getHours()`** - Returns hour (0-23)
-- **`getMinutes()`** - Returns minutes (0-59)
-- **`getSeconds()`** - Returns seconds (0-59)
-- **`setInterval()`** - Executes function repeatedly every 1000ms (1 second)
+- **`Date.now()`** - Gets current timestamp in milliseconds
+- **`setInterval()`** - Updates display every 10ms for smooth counting
+- **`clearInterval()`** - Stops the timer
+- **Array** - Stores lap times
+- **Time Calculation** - Converts milliseconds to hours:minutes:seconds:milliseconds
 
 ## 🎯 Getting Started
 
@@ -74,12 +99,12 @@ updateClock(); // Initial call
 
 1. Clone the repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/digital-clock.git
+git clone https://github.com/YOUR_USERNAME/stopwatch.git
 ```
 
 2. Navigate to the project directory
 ```bash
-cd digital-clock
+cd stopwatch
 ```
 
 3. Open `index.html` in your browser
@@ -96,99 +121,89 @@ xdg-open index.html
 
 Or simply drag and drop the `index.html` file into your browser!
 
+## 🎮 How to Use
+
+1. **Start Timer**: Click the "Start" button to begin timing
+2. **Record Lap**: Click "Lap" while running to record a lap time
+3. **Pause**: Click "Stop" to pause the timer
+4. **Resume**: Click "Start" again to continue from where you paused
+5. **Reset**: Click "Reset" to clear everything and start over
+
+## 🏃 Lap Times Feature
+
+The lap times feature allows you to:
+- Record multiple lap times during a single timing session
+- View all recorded laps in a list
+- Compare lap times to see improvements
+- Clear lap history with reset
+
+```javascript
+// Example lap times display
+Lap 1: 00:00:15:45
+Lap 2: 00:00:32:18
+Lap 3: 00:00:48:92
+```
+
 ## 🎨 Customization
 
-Personalize your clock:
-- **Fonts** - Try digital/LCD style fonts (e.g., "Orbitron", "Digital-7")
-- **Colors** - Change text color, background, gradients
-- **Size** - Make it bigger or smaller
-- **Glow effects** - Add neon glow or shadows
-- **Background** - Add images, gradients, or animations
-- **Layout** - Center it, add borders, rounded corners
-
-### Popular Font Choices
-```css
-/* Digital/LCD style */
-font-family: 'Orbitron', sans-serif;
-font-family: 'Digital-7', monospace;
-font-family: 'Audiowide', cursive;
-
-/* Modern clean */
-font-family: 'Roboto Mono', monospace;
-font-family: 'Space Mono', monospace;
-```
+Enhance your stopwatch:
+- **Color schemes** - Change button and display colors
+- **Fonts** - Use digital-style fonts (Orbitron, Digital-7)
+- **Backgrounds** - Add gradients or images
+- **Animations** - Add button press effects
+- **Sound effects** - Add beep for lap recording
+- **Layout** - Modify button placement and sizes
 
 ## 📚 What I Learned
 
 This project helped me understand:
-- ✅ JavaScript Date object and time methods
-- ✅ `setInterval()` for repeated execution
-- ✅ 12-hour vs 24-hour time conversion
-- ✅ String formatting and concatenation
-- ✅ DOM manipulation for real-time updates
-- ✅ Modulo operator (%) for time conversion
-- ✅ Conditional (ternary) operators
-
-## ⏰ Time Format Conversion
-
-### 24-hour to 12-hour conversion:
-| 24-hour | 12-hour |
-|---------|---------|
-| 00:00   | 12:00 AM|
-| 01:00   | 01:00 AM|
-| 12:00   | 12:00 PM|
-| 13:00   | 01:00 PM|
-| 23:00   | 11:00 PM|
-
-**Formula**: `hours = hours % 12 || 12`
+- ✅ Working with timestamps and time calculations
+- ✅ `setInterval()` and `clearInterval()` for timing
+- ✅ State management (tracking if timer is running)
+- ✅ Arrays for storing lap times
+- ✅ String formatting with leading zeros
+- ✅ Event handling for multiple buttons
+- ✅ DOM manipulation for dynamic content
 
 ## 🔮 Future Enhancements
 
-Ideas to level up your clock:
-- 📅 **Date Display** - Show day, month, year
-- 🌍 **Multiple Time Zones** - Display times from different cities
-- ⏱️ **Stopwatch Mode** - Add stopwatch functionality
-- ⏲️ **Countdown Timer** - Add timer feature
-- 🔔 **Alarm Clock** - Set alarms with notifications
-- 🌓 **Day/Night Theme** - Auto-switch based on time
-- 🎨 **Format Toggle** - Switch between 12hr and 24hr
-- 📊 **Analog Clock** - Add visual analog clock option
-- 🌈 **Color Changes** - Different colors for different times of day
-- 💾 **User Preferences** - Save format choice in localStorage
-- 🗣️ **Voice Announcement** - Speak the time aloud
-- 📱 **Full-Screen Mode** - Make it a screensaver
-- 🎵 **Chimes** - Play sounds on the hour
+Ideas to level up your stopwatch:
+- 📊 **Lap Statistics** - Show fastest, slowest, and average lap
+- 💾 **Save Sessions** - Store timing data in localStorage
+- 🏆 **Personal Bests** - Track and display best times
+- 📤 **Export Data** - Download lap times as CSV
+- 🎨 **Themes** - Dark mode, sport-specific themes
+- 🔊 **Audio Cues** - Beeps for start/stop/lap
+- ⏲️ **Countdown Mode** - Set target time with alerts
+- 📈 **Visual Progress** - Circular progress bar
+- 🎯 **Split Times** - Show time differences between laps
+- 📱 **Fullscreen Mode** - Bigger display for visibility
+- ⌨️ **Keyboard Shortcuts** - Space to start/stop, L for lap
+- 🌐 **Share Times** - Share your best times on social media
 
-## 🌟 Advanced Features Ideas
-
-### Gradient Background by Time of Day
-```javascript
-function setBackgroundByTime() {
-    const hour = new Date().getHours();
-    if (hour < 6) return 'night'; // Dark blue
-    if (hour < 12) return 'morning'; // Orange/yellow
-    if (hour < 18) return 'afternoon'; // Light blue
-    return 'evening'; // Purple/pink
-}
-```
-
-### Multiple Time Zones Display
-```javascript
-// Show time in different cities
-const nyTime = new Date().toLocaleString("en-US", {timeZone: "America/New_York"});
-const tokyoTime = new Date().toLocaleString("en-US", {timeZone: "Asia/Tokyo"});
-const londonTime = new Date().toLocaleString("en-US", {timeZone: "Europe/London"});
-```
-
-## 🎯 Use Cases
+## 🏃‍♂️ Use Cases
 
 Perfect for:
-- 🖥️ Desktop widget or screensaver
-- 📱 Homepage clock display
-- 🏢 Office/workspace decoration
-- 📺 TV display mode
-- 🎓 Learning JavaScript timing functions
-- 🕹️ Base for timer/stopwatch applications
+- 🏃 Running and track workouts
+- 🏊 Swimming lap times
+- 🚴 Cycling intervals
+- 🏋️ Workout timing and rest periods
+- 🎮 Speedrun timing for games
+- 🍳 Cooking and baking timing
+- 🎓 Study session tracking
+- 🏆 Sport competitions and races
+- 💪 Fitness challenges
+
+## 📊 Time Display Format
+
+The stopwatch displays time in the format:
+```
+HH:MM:SS:MS
+│  │  │  └─ Milliseconds (00-99)
+│  │  └──── Seconds (00-59)
+│  └─────── Minutes (00-59)
+└────────── Hours (00-∞)
+```
 
 ## 🤝 Contributing
 
@@ -207,24 +222,23 @@ This project is open source and available under the [MIT License](LICENSE).
 
 **Partha Biswas**
 
-- GitHub: [@Parttha06](https://github.com/Partha06)
-- LinkedIn: [Partha Biswas](www.linkedin.com/in/partha-biswass)
-
+- GitHub: [@Parttha06](https://github.com/Parttha06)
+- LinkedIn: [Partha Biswas](https://www.linkedin.com/in/partha-biswass)
 
 ## 🙏 Acknowledgments
 
-- Classic digital clock design inspiration
+- Inspired by professional sports timing systems
 - Built as part of my JavaScript learning journey
-- Perfect introduction to working with Date objects and intervals
+- Great for understanding time-based programming
 
 ## ⭐ Show Your Support
 
-Give a ⭐️ if this project helped you keep track of time!
+Give a ⭐️ if this project helped you track your time better!
 
 ---
 
 <div align="center">
-Made with ❤️ and perfect timing by Partha Biswas
+Made with ❤️ and perfect precision by Partha Biswas
 
-⏰ Time well spent! ⏰
+⏱️ Every millisecond counts! ⏱️
 </div>
